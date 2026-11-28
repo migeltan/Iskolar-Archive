@@ -6,25 +6,25 @@ School project of Group 9, Polytechnic University of the Philippines (PUP), fulf
 
 ## 📚 Project Resources
 
-| Resource | Link |
-| --- | --- |
-| 🌐 Live app | https://ccis-lms.pages.dev |
-| 🎬 Video demo | _add link_ |
-| 📄 Project plan | [docs/Project_Plan.md](docs/Project_Plan.md) |
-| 💻 Source code | https://github.com/migeltan/Iskolar-Archive (`main` branch) |
+| Resource                   | Link                                                                 |
+| -------------------------- | -------------------------------------------------------------------- |
+| 🌐 Live app                | https://ccis-lms.pages.dev                                           |
+| 📄 Project plan            | [docs/Project_Plan.md](docs/Project_Plan.md)                         |
+| 🖼️ System flow screenshots | [docs/System_Flow_Screenshots.pdf](docs/System_Flow_Screenshots.pdf) |
+| 💻 Source code             | https://github.com/migeltan/Iskolar-Archive (`main` branch)          |
 
 ## 📸 Screenshots
 
-| Student side | Teacher side |
-| --- | --- |
-| **Dashboard** | **My courses** |
-| _Enrolled classes and the join-section button_ | _Courses with their sections and join codes_ |
-| **Class view** | **Section page** |
-| _Stream, materials and activities of one class_ | _Stream, Classwork, Grades and People tabs_ |
-| **Submitting an activity** | **Grading** |
-| _Uploading a file or link before the due date_ | _Scoring a submission and leaving feedback_ |
+| Student side                                                                                                   | Teacher side                                                                                         |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Dashboard**                                                                                                  | **My courses**                                                                                       |
+| ![Student dashboard: enrolled sections and the Join a section button](docs/screenshots/student-dashboard.png)  | ![Teacher dashboard: courses with their sections](docs/screenshots/teacher-courses.png)              |
+| **Class view**                                                                                                 | **Classwork**                                                                                        |
+| ![Class view: announcements, materials and activities of one section](docs/screenshots/student-class-view.png) | ![Section page: Classwork tab with activities and materials](docs/screenshots/teacher-classwork.png) |
+| **Submitting an activity**                                                                                     | **Grading**                                                                                          |
+| ![Activity page: submitting a link or file](docs/screenshots/student-activity-submit.png)                      | ![Submissions: grading a student and leaving private comments](docs/screenshots/teacher-grading.png) |
 
-> Replace the italic lines with images, e.g. `![Dashboard](docs/screenshots/student-dashboard.png)`.
+The full walkthrough of the system flow is in [docs/System_Flow_Screenshots.pdf](docs/System_Flow_Screenshots.pdf).
 
 ## 💡 About the Project
 
@@ -34,11 +34,11 @@ Google Classroom and Canvas are built for any school, so they don't quite match 
 
 ### 👥 Who will use it
 
-| User | What they will do |
-| --- | --- |
+| User    | What they will do                                                                                                              |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Student | Signs up with a school email, joins sections with a code, reads and downloads materials, submits activities, and checks grades |
-| Teacher | Manages courses and sections, posts announcements and materials, creates activities, and grades submissions |
-| Admin | Approves teacher accounts and manages users |
+| Teacher | Manages courses and sections, posts announcements and materials, creates activities, and grades submissions                    |
+| Admin   | Approves teacher accounts and manages users                                                                                    |
 
 ## ✨ Features
 
@@ -76,12 +76,12 @@ Google Classroom and Canvas are built for any school, so they don't quite match 
 
 Access rules are enforced in the database with Row-Level Security (RLS), so they hold even if the frontend has a bug.
 
-| Rule | Example |
-| --- | --- |
-| Students only see sections they joined | A student can't open another section's materials |
+| Rule                                                | Example                                          |
+| --------------------------------------------------- | ------------------------------------------------ |
+| Students only see sections they joined              | A student can't open another section's materials |
 | Teachers only manage their own courses and sections | A teacher can't grade another teacher's activity |
-| Students only see their own submissions and grades | Classmates can't see each other's scores |
-| Only admins manage roles and allowed email domains | Nobody can make themselves a teacher |
+| Students only see their own submissions and grades  | Classmates can't see each other's scores         |
+| Only admins manage roles and allowed email domains  | Nobody can make themselves a teacher             |
 
 ### ✅ Definition of Success
 
@@ -92,49 +92,38 @@ Access rules are enforced in the database with Row-Level Security (RLS), so they
 
 ### 📦 In Scope and Out of Scope
 
-| In scope (MVP) | Out of scope (for now) |
-| --- | --- |
-| School-email sign-in and roles | Real-time collaborative editing |
-| Courses, sections, join codes | Native quiz engine (we link Google Forms instead) |
-| Announcements | Mobile app |
-| Materials upload and viewing | Video calls or chat |
-| Activities, submissions, grading | Payments |
-| Student grade view | Email or push notifications |
+| In scope (MVP)                   | Out of scope (for now)                            |
+| -------------------------------- | ------------------------------------------------- |
+| School-email sign-in and roles   | Real-time collaborative editing                   |
+| Courses, sections, join codes    | Native quiz engine (we link Google Forms instead) |
+| Announcements                    | Mobile app                                        |
+| Materials upload and viewing     | Video calls or chat                               |
+| Activities, submissions, grading | Payments                                          |
+| Student grade view               | Email or push notifications                       |
 
-## 👥 Roles and Timeline
+## 👥 Roles
 
-| # | Member | Role | Side | What they did |
-| --- | --- | --- | --- | --- |
-| 1 | Tan, Migel H. | Project Lead / DevOps / Integration | Both (infrastructure) | e.g. repo, Supabase project, hosting, environment files, reviews and merges |
-| 2 | Panen, Alfred Nino Angelo D. | Database / Supabase | Backend | e.g. schema migrations, RLS policies, storage rules, RPC functions, seed data |
-| 3 | Baquing, Jaycee S. | Auth / Admin / App Shell | Frontend (plus one backend migration) | e.g. login, auth service, route guards, admin page, email-domain migration |
-| 4 | Aurel, Nicole Margaret R. | Teacher Side | Frontend | e.g. courses, sections, stream, classwork, materials |
-| 5 | Orate, Francheska Gwen P. | Student Side + Activities | Frontend | e.g. student dashboard, join section, activity submission, grades |
-
-| Dates | Focus | Deliverables |
-| --- | --- | --- |
-| Oct 27 – 28 | Setup | Accounts, repo, branch rules; everyone runs the app locally |
-| Oct 29 – 30 | Foundation | Schema v1 + RLS, login with domain restriction, app shell, deployed URL |
-| Oct 31 – Nov 2 | Courses + Sections | Courses, sections, join codes, section page with tabs |
-| Nov 3 – 4 | Stream + Materials | Announcements, upload and view materials |
-| Nov 4 – 6 | Activities + Submissions | Teacher posts activities, students submit files or links |
-| Nov 6 – 7 | Grading + Admin | Scores and feedback, student grade view, teacher approval |
-| Nov 8 – 9 | Integration + Offline | Bug bash, seed demo data, offline demo test |
-| Nov 10 – 11 | Demo prep + Demo day | Rehearsal, user guide, present |
+| #   | Member                       | Role                                   | Side                                  | What they did                                                                                  |
+| --- | ---------------------------- | -------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 1   | Tan, Migel H.                | Project Manager / DevOps / Integration | Both (infrastructure)                 | e.g. repo, Supabase project, hosting, environment files, reviews and merges, quality assurance |
+| 2   | Panen, Alfred Nino Angelo D. | Database / Supabase                    | Backend                               | e.g. schema migrations, RLS policies, storage rules, RPC functions, seed data                  |
+| 3   | Baquing, Jaycee S.           | Auth / Admin / App Shell               | Frontend (plus one backend migration) | e.g. login, auth service, route guards, admin page, email-domain migration                     |
+| 4   | Aurel, Nicole Margaret R.    | Teacher Side                           | Frontend                              | e.g. courses, sections, stream, classwork, materials                                           |
+| 5   | Orate, Francheska Gwen P.    | Student Side + Activities              | Frontend                              | e.g. student dashboard, join section, activity submission, grades                              |
 
 ## 🧰 Technology Stack
 
-| Layer | Tool |
-| --- | --- |
-| Frontend | Angular 22 + Angular Material |
-| Database | Supabase Postgres |
-| Auth | Supabase Auth (email + password) |
-| File storage | Supabase Storage |
-| Access control | Postgres Row-Level Security (RLS) |
-| Custom logic | Postgres functions (RPC), e.g. `join_section` |
-| Hosting | Cloudflare Pages / Vercel |
-| Version control | Git + GitHub |
-| Offline demo | Docker Desktop + Supabase CLI (local Supabase) |
+| Layer           | Tool                                           |
+| --------------- | ---------------------------------------------- |
+| Frontend        | Angular 22 + Angular Material                  |
+| Database        | Supabase Postgres                              |
+| Auth            | Supabase Auth (email + password)               |
+| File storage    | Supabase Storage                               |
+| Access control  | Postgres Row-Level Security (RLS)              |
+| Custom logic    | Postgres functions (RPC), e.g. `join_section`  |
+| Hosting         | Cloudflare Pages / Vercel                      |
+| Version control | Git + GitHub                                   |
+| Offline demo    | Docker Desktop + Supabase CLI (local Supabase) |
 
 There is no separate backend server: Supabase provides the database, login, file storage, and an auto-generated API, and the rules live in the database.
 
@@ -196,11 +185,11 @@ The seed creates demo accounts (`demo.admin@`, `demo.teacher@`, `demo.student1@`
 
 ## 🛠️ Troubleshooting
 
-| Problem | Fix |
-| --- | --- |
+| Problem                                 | Fix                                                                                      |
+| --------------------------------------- | ---------------------------------------------------------------------------------------- |
 | "Sign-up is limited to school accounts" | Use an `@iskolarngbayan.pup.edu.ph` or `@pup.edu.ph` email, or ask an admin to add yours |
-| Teacher account can't see My courses | The account is still pending; an admin has to approve it |
-| `npm start` complains about Node | Update Node.js to the current LTS |
-| App loads but no data appears | The Supabase project may be paused; open the Supabase dashboard and restore it |
-| Port 4200 already in use | An old dev server is still running. Stop it first |
-| Blank page after `git pull` | Run `npm install` again in `frontend/` |
+| Teacher account can't see My courses    | The account is still pending; an admin has to approve it                                 |
+| `npm start` complains about Node        | Update Node.js to the current LTS                                                        |
+| App loads but no data appears           | The Supabase project may be paused; open the Supabase dashboard and restore it           |
+| Port 4200 already in use                | An old dev server is still running. Stop it first                                        |
+| Blank page after `git pull`             | Run `npm install` again in `frontend/`                                                   |
