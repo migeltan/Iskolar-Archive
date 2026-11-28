@@ -12,7 +12,11 @@
       >
         <mat-icon>{{ open() ? 'menu_open' : 'menu' }}</mat-icon>
       </button>
-      <span class="brand-name label">Iskolar Archive</span>
+      <span class="brand-name label">
+        <img class="brand-logo" src="assets/images/logo-icon.svg" alt="" width="28" height="28" />
+        <span class="brand-sep" aria-hidden="true"></span>
+        Iskolar Archive
+      </span>
     </div>
 
     <nav class="nav" aria-label="Main">
@@ -97,6 +101,8 @@
       <button type="button" class="toggle" (click)="toggle()" aria-label="Open menu">
         <mat-icon>menu</mat-icon>
       </button>
+      <img class="brand-logo" src="assets/images/logo-icon.svg" alt="" width="28" height="28" />
+      <span class="brand-sep" aria-hidden="true"></span>
       <span>Iskolar Archive</span>
     </header>
     <main class="content">
