@@ -18,3 +18,7 @@ backend/supabase/.temp/
 # OS and editor junk
 .DS_Store
 Thumbs.db
+
+.claude.md
+# Personal AI notes
+CLAUDE.md
